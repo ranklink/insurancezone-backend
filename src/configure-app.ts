@@ -2,13 +2,13 @@ import { ValidationPipe } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import helmet from 'helmet';
+import * as helmet from 'helmet';
 import type { Request, Response, NextFunction } from 'express';
 
 export function configureApp(app: NestExpressApplication) {
   const config = app.get(ConfigService);
   app.setGlobalPrefix('api/v1');
-  app.use(helmet());
+  app.use(helmet.default());
   app.useBodyParser('json', { limit: '8mb' });
   app.use((_request: Request, response: Response, next: NextFunction) => {
     response.setHeader('Cache-Control', 'no-store');
