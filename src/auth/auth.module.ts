@@ -1,6 +1,6 @@
-import { Module } from "@nestjs/common";
-import { AuthController } from "./auth.controller";
-import { SupabaseAuthGuard } from "./supabase-auth.guard";
+import { Module } from '@nestjs/common';
+import { AuthController } from './auth.controller.js';
+import { SupabaseAuthGuard } from './supabase-auth/supabase-auth.guard.js';
 
 @Module({
   controllers: [AuthController],

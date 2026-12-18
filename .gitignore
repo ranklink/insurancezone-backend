@@ -1,7 +1,15 @@
-node_modules/
-dist/
-coverage/
 .env
 .env.*
 !.env.example
-*.log
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Locally downloaded database TLS certificates
+certs/
+.archive/
+*.crt
+*.pem
+
+.test-postgres/
